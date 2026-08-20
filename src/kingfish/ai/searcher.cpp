@@ -244,6 +244,9 @@ void Searcher::printPvInfo(Move                                  move,
     int time = std::chrono::duration_cast<std::chrono::milliseconds>(
                    std::chrono::high_resolution_clock::now() - start_time)
                    .count();
+    if (time == 0) {
+        time = 1; // avoid division by zero when computing nps
+    }
 
     std::cout << "info depth " << depth << " score cp " << score << " nodes "
               << this->nodes_searched << " nps "
